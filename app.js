@@ -1,7 +1,10 @@
-import {evidence,edges,advance,review} from './case.js'
+import {cases,build,edges,advance,review} from './case.js'
 const $=s=>document.querySelector(s)
 const map=$('#map'),view=$('#window'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let step=0,timer=null,zoom=1
+let evidence=build(cases[0])
+let selectedCase=0
+const notes=new Map()
 const pos=[[14,137],[206,137],[398,14],[398,137],[398,260],[590,137],[782,137],[974,137]]
 const paths=edges.map(([a,b])=>{
  const p=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -19,6 +22,30 @@ const nodes=evidence.map(([name,, ,fact,note],i)=>{
  el.onclick=()=>select(i)
  map.append(el)
  return el
+})
+function setCase(idx){
+ notes.set(selectedCase,[$('input').value,$('output').textContent])
+ selectedCase=idx
+ const data=cases[idx]
+ evidence=build(data)
+ $('h1').textContent=data.title
+ $('#lead').textContent=data.lead
+ $('#caseID').textContent=data.id
+ nodes.forEach((node,i)=>{
+  node.querySelector('span').textContent=evidence[i][3]
+  node.querySelector('small').textContent=evidence[i][4]
+ })
+ $('input').value=notes.get(idx)?.[0]||''
+ $('output').textContent=notes.get(idx)?.[1]||''
+ document.querySelectorAll('#cases button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)))
+ $('#sar details').open=false
+ select(0)
+}
+cases.forEach((item,i)=>{
+ const b=document.createElement('button')
+ b.textContent=item.name
+ b.onclick=()=>setCase(i)
+ $('#cases').append(b)
 })
 function show(i){
  step=i
@@ -43,6 +70,7 @@ function show(i){
   }
  }
  $('form').hidden=i!==7
+ $('#sar').hidden=i!==7
  $('#return').hidden=i<2 || i>4
  $('#prev').disabled=i===0
  $('#next').disabled=i===7
@@ -91,5 +119,5 @@ $('form').onsubmit=e=>{
  catch(error){$('output').textContent=error.message}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-show(0)
+setCase(0)
 if(!reduce)play()

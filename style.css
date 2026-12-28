@@ -21,3 +21,9 @@ path{stroke:#d5d4df;stroke-width:2;fill:none}path.done{stroke:#8cb9a9}path.live{
 #reader output{margin-top:6px}
 button:focus-visible{outline:2px solid #6938cc;outline-offset:3px}
 @media(max-width:440px){header{gap:5px}#reader{padding:14px}nav button{padding:9px 10px}}
+#cases{display:flex;gap:5px;background:#eaeaf0;padding:6px}
+#cases button{flex:1;min-width:0;border:none;background:transparent;color:#55566b}
+#cases button[aria-pressed=true]{color:#623f99;background:white;box-shadow:0 1px 4px #3331;font-weight:600}
+#sar{padding:12px;margin:12px 0;background:#f6f4fb;font-size:14px;border-radius:6px}
+#sar summary{cursor:pointer;color:#4c3b70;font-weight:600}
+@media(max-width:480px){#cases button{padding:7px 3px;font-size:12px}}
